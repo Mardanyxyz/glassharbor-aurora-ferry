@@ -1,0 +1,73 @@
+/* Glassharbor page shell: letterboxed stage, title and end cards over the canvas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #04070f; overflow: hidden; }
+body {
+  display: grid; place-items: center;
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #eaf6ff;
+}
+#stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1280 / 480));
+  aspect-ratio: 1280 / 480;
+  box-shadow: 0 0 90px rgba(45, 212, 191, 0.22), 0 24px 70px rgba(0, 0, 0, 0.8);
+  background: #071224;
+}
+#sky { width: 100%; height: 100%; display: block; }
+#vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(2, 6, 16, 0.42) 100%);
+}
+.overlay-card {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 2.2% 6%;
+  background: linear-gradient(180deg, rgba(3, 10, 24, 0.34), rgba(3, 10, 24, 0.06) 42%, rgba(3, 10, 24, 0.52));
+}
+.hidden { display: none !important; }
+.eyebrow {
+  letter-spacing: 0.42em; font-size: clamp(8px, 1.05vw, 13px); font-weight: 700;
+  color: #7df0d4; text-shadow: 0 0 14px rgba(45, 212, 191, 0.9);
+}
+h1 {
+  font-size: clamp(38px, 6.4vw, 84px); line-height: 0.98; letter-spacing: 0.14em; font-weight: 900;
+  background: linear-gradient(180deg, #ffffff 18%, #bfeaff 52%, #5eead4 82%, #fbbf24 115%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(56, 189, 248, 0.45));
+}
+h2 { font-size: clamp(26px, 3.6vw, 46px); letter-spacing: 0.06em; text-shadow: 0 3px 18px rgba(0,0,0,0.7); }
+.subtitle { margin-top: 0.7em; font-size: clamp(11px, 1.35vw, 17px); line-height: 1.45; color: #d7ecff; text-shadow: 0 2px 10px #000; }
+#sortie-row { display: flex; gap: 12px; margin: 1.15em 0 0.9em; flex-wrap: wrap; justify-content: center; }
+.sortie {
+  cursor: pointer; text-align: left; color: #cfeaff;
+  background: rgba(8, 25, 48, 0.72); border: 1px solid rgba(125, 211, 252, 0.35);
+  border-radius: 12px; padding: 10px 14px; backdrop-filter: blur(6px);
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.sortie strong { display: block; font-size: clamp(11px, 1.2vw, 15px); letter-spacing: 0.08em; }
+.sortie span { display: block; margin-top: 3px; font-size: clamp(9px, 0.95vw, 12px); color: #93c5e8; }
+.sortie:hover { transform: translateY(-2px); }
+.sortie.selected { border-color: #fbbf24; background: rgba(58, 40, 6, 0.72); box-shadow: 0 0 24px rgba(251, 191, 36, 0.35); }
+.controls-line { font-size: clamp(9px, 1.05vw, 13px); color: #a8d4f5; text-shadow: 0 1px 8px #000; }
+.controls-line b { color: #fff; }
+#start-button, #again-button, #next-button {
+  margin-top: 1em; cursor: pointer; border: 0; border-radius: 999px;
+  padding: 12px 30px; font-size: clamp(13px, 1.5vw, 19px); font-weight: 900; letter-spacing: 0.14em;
+  color: #231303; background: linear-gradient(180deg, #fde68a, #f59e0b);
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5), inset 0 1px 0 #fff8;
+}
+#start-button:hover, #again-button:hover, #next-button:hover { filter: brightness(1.08); }
+#again-button, #next-button { margin-inline: 6px; }
+#end-detail { margin-top: 0.6em; font-size: clamp(12px, 1.4vw, 18px); color: #d7ecff; text-shadow: 0 2px 10px #000; }
+#end-stats { display: flex; gap: 10px; margin-top: 1em; flex-wrap: wrap; justify-content: center; }
+#end-stats div {
+  background: rgba(8, 25, 48, 0.78); border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 12px; padding: 8px 16px; min-width: 104px;
+}
+#end-stats b { display: block; font-size: clamp(16px, 2vw, 26px); color: #fde68a; }
+#end-stats span { font-size: 10px; letter-spacing: 0.22em; color: #93c5e8; }
+#pause-card {
+  position: absolute; left: 50%; top: 16%; transform: translateX(-50%);
+  background: rgba(4, 14, 30, 0.85); border: 1px solid rgba(125, 211, 252, 0.5);
+  border-radius: 999px; padding: 10px 22px; letter-spacing: 0.12em; font-weight: 700;
+}

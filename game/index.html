@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLASSHARBOR — The Aurora Ferry</title>
+<link rel="stylesheet" href="css/hud.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="480" aria-label="Glassharbor flight game canvas"></canvas>
+  <div id="vignette"></div>
+  <section id="title-card" class="overlay-card">
+    <p class="eyebrow">A NIGHT FERRY OVER THE FROZEN FJORD</p>
+    <h1>GLASSHARBOR</h1>
+    <p class="subtitle">Charge your wing-lamps in the aurora. Relight the dark lighthouses.<br>Bring the ferry home through icing, gusts and thin fuel.</p>
+    <div id="sortie-row">
+      <button class="sortie selected" data-sortie="0"><strong>1 · FIRST LIGHT</strong><span>6 rings · 2 lighthouses · gentle wind</span></button>
+      <button class="sortie" data-sortie="1"><strong>2 · ICING FRONT</strong><span>8 rings · 3 lighthouses · cloud icing</span></button>
+      <button class="sortie" data-sortie="2"><strong>3 · THE LONG NIGHT</strong><span>10 rings · 4 lighthouses · gusts, low fuel</span></button>
+    </div>
+    <p class="controls-line"><b>W/S</b> throttle &nbsp;<b>A/D or ←/→</b> bank &nbsp;<b>↑/↓</b> climb/dive &nbsp;<b>Mouse</b> steer &nbsp;<b>SPACE</b> release light &nbsp;<b>G</b> gear &nbsp;<b>H</b> de-ice &nbsp;<b>SHIFT</b> boost</p>
+    <button id="start-button">▶ &nbsp;TAKE OFF — ENTER</button>
+  </section>
+  <section id="end-card" class="overlay-card hidden">
+    <p class="eyebrow" id="end-eyebrow">SORTIE COMPLETE</p>
+    <h2 id="end-title">The harbour lights again</h2>
+    <p id="end-detail"></p>
+    <div id="end-stats"></div>
+    <button id="again-button">↻ &nbsp;FLY AGAIN — R</button>
+    <button id="next-button">NEXT SORTIE — ENTER</button>
+  </section>
+  <div id="pause-card" class="hidden">PAUSED — press P to resume · M mute · R restart</div>
+</main>
+<script type="module" src="js/main-game.js"></script>
+</body>
+</html>
